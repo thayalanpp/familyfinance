@@ -12,6 +12,7 @@ Credentials live in `%USERPROFILE%\.familyfinance\.env`, outside the repo.
 | Path | What it is |
 | --- | --- |
 | `sql/010_ref.sql` | People, companies, share ownership, accounts (nicknames only), open issues |
+| `sql/011_ref_account_owner.sql` | Allows joint and not-yet-assigned account owners |
 | `sql/020_corp.sql` | Company bank lines (Ruku), year-end lines, payouts, corporate tax, sale assets |
 | `sql/030_personal.sql` | One row per person per tax year: income lines, RRSP, TFSA, instalments |
 | `sql/040_invest.sql` | Month-end balances (CAD/USD), mortgages, rental property years |
