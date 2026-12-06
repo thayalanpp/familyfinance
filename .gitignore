@@ -1,0 +1,22 @@
+# Secrets and local settings - never commit
+.env
+*.env
+!.env.example
+secrets/
+*.pfx
+*.key
+
+# Data - never commit (statements, workbooks, exports)
+data/
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.bak
+*.mdf
+*.ldf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
