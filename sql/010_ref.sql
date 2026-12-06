@@ -61,7 +61,7 @@ CREATE TABLE ref.Account (
     MonarchAccountID nvarchar(60) NULL,
     OpenedOn         date NULL,
     ClosedOn         date NULL,
-    CHECK ((OwnerPersonID IS NULL) <> (OwnerEntityID IS NULL))
+    CHECK ((OwnerPersonID IS NULL AND OwnerEntityID IS NOT NULL) OR (OwnerPersonID IS NOT NULL AND OwnerEntityID IS NULL))
 );
 GO
 IF OBJECT_ID('ref.Property') IS NULL

@@ -62,6 +62,6 @@ CREATE TABLE [plan].ScenarioResult (
     CashInHand    decimal(18,2) NULL,
     TOSIFlag      bit NULL,
     CalculatedOn  datetime2(0) NOT NULL DEFAULT SYSDATETIME(),
-    CHECK ((PersonID IS NULL) <> (EntityID IS NULL))
+    CHECK ((PersonID IS NULL AND EntityID IS NOT NULL) OR (PersonID IS NOT NULL AND EntityID IS NULL))
 );
 GO
