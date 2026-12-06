@@ -1,5 +1,7 @@
 -- plan: what-if scenarios. Results are written by a script, never typed in.
 SET NOCOUNT ON;
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
 IF SCHEMA_ID('plan') IS NULL EXEC('CREATE SCHEMA [plan]');
 GO
 IF OBJECT_ID('[plan].Scenario') IS NULL

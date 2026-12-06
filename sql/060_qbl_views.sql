@@ -2,6 +2,8 @@
 -- ff_app has SELECT on qb.AccountBalances, qb.vw_LedgerStd, qb.Companies, qb.ChartOfAccounts only.
 -- Signs follow QuickBooks: debits +, credits -. FY = fiscal year ending Aug 31 of FiscalYearEnd.
 SET NOCOUNT ON;
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
 IF SCHEMA_ID('qbl') IS NULL EXEC('CREATE SCHEMA qbl');
 GO
 CREATE OR ALTER VIEW qbl.Entity AS
@@ -26,8 +28,12 @@ SELECT c.CompanyID, l.CompanyCode, l.TxnDate,
        l.TxnType, l.RefNum, l.Name, l.Memo, l.Amount, l.QualifiedAccount,
        LTRIM(RTRIM(SUBSTRING(l.QualifiedAccount,
              CHARINDEX(N' · ', l.QualifiedAccount) + 3,
-             CHARINDEX(N' · ', l.QualifiedAccount, CHARINDEX(N' · ', l.QualifiedAccount) + 3)
-               - CHARINDEX(N' · ', l.QualifiedAccount) - 3))) AS QBAccountNumber,
+             -- guarded length: SQL Server may evaluate this on rows outside the filter, so never go negative
+             CASE WHEN CHARINDEX(N' · ', l.QualifiedAccount, CHARINDEX(N' · ', l.QualifiedAccount) + 3)
+                       > CHARINDEX(N' · ', l.QualifiedAccount) + 3
+                  THEN CHARINDEX(N' · ', l.QualifiedAccount, CHARINDEX(N' · ', l.QualifiedAccount) + 3)
+                       - CHARINDEX(N' · ', l.QualifiedAccount) - 3
+                  ELSE 0 END))) AS QBAccountNumber,
        l.LineID, l.JournalEntryID
 FROM QBAccounting.qb.vw_LedgerStd l
 JOIN QBAccounting.qb.Companies c ON c.CompanyCode = l.CompanyCode

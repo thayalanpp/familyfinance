@@ -1,5 +1,7 @@
 -- ref: who and what. No account numbers or SINs anywhere.
 SET NOCOUNT ON;
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
 IF SCHEMA_ID('ref') IS NULL EXEC('CREATE SCHEMA ref');
 GO
 IF OBJECT_ID('ref.Person') IS NULL

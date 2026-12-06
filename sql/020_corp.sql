@@ -1,5 +1,7 @@
 -- corp: company records. Hygiene and Management year-end figures come from qbl views, not these tables.
 SET NOCOUNT ON;
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
 IF SCHEMA_ID('corp') IS NULL EXEC('CREATE SCHEMA corp');
 GO
 IF OBJECT_ID('corp.BankTxn') IS NULL

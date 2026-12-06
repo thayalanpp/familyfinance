@@ -1,5 +1,7 @@
 -- personal: one row per person per tax year (calendar).
 SET NOCOUNT ON;
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
 IF SCHEMA_ID('personal') IS NULL EXEC('CREATE SCHEMA personal');
 GO
 IF OBJECT_ID('personal.TaxYear') IS NULL

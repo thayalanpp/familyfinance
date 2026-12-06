@@ -19,7 +19,15 @@ Credentials live in `%USERPROFILE%\.familyfinance\.env`, outside the repo.
 | `sql/060_qbl_views.sql` | Read-only views over QBAccounting (Hygiene, Management) |
 
 Run the scripts in number order. Each is safe to re-run on an empty database
-(objects are created only if missing).
+(objects are created only if missing). Use sqlcmd with `-I` (quoted identifiers on)
+and `-f 65001` (UTF-8, needed for the `·` separator in the qbl views), for example:
+
+```
+sqlcmd -S NilashaAI -d FamilyFinance -U ff_app -I -f 65001 -b -i sql\010_ref.sql
+```
+
+Never export qbl view output into this repo: QuickBooks account names can contain
+parts of bank account numbers.
 
 ## Rules
 

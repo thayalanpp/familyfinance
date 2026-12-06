@@ -1,5 +1,7 @@
 -- invest: what the family owns and owes.
 SET NOCOUNT ON;
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
 IF SCHEMA_ID('invest') IS NULL EXEC('CREATE SCHEMA invest');
 GO
 IF OBJECT_ID('invest.BalanceSnapshot') IS NULL
